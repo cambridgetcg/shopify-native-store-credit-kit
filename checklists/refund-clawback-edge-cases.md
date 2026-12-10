@@ -36,4 +36,4 @@ An order paid and cancelled before fulfillment triggers cancellation/refund even
 
 ---
 
-*Further reading: [Handling Refunds & Store Credit Reversal on Shopify](https://rewardspro.io/guides/shopify-store-credit-refunds/)*
+*Further reading: [Handling Refunds & Store Credit Reversal on Shopify](https://rewardspro.io/guides/shopify-store-credit-refunds-and-fees/)*

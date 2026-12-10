@@ -1,0 +1,29 @@
+# Query all native Store Credit balances for a Shopify customer (one account per currency).
+#
+# Required access scopes:
+#   read_customers, read_store_credit_accounts
+#
+# Estimated Admin GraphQL cost: ~24 points (10 accounts max per page)
+#
+# Example variables:
+# {
+#   "customerId": "gid://shopify/Customer/1234567890"
+# }
+
+query CustomerStoreCreditBalances($customerId: ID!) {
+  customer(id: $customerId) {
+    storeCreditAccounts(first: 10) {
+      nodes {
+        id
+        balance {
+          amount
+          currencyCode
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}

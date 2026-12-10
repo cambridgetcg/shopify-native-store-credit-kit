@@ -1,0 +1,44 @@
+# Debit a customer's native Shopify Store Credit account (e.g., partial or full item-refund reversal).
+#
+# Required access scope:
+#   write_store_credit_account_transactions
+#
+# Estimated Admin GraphQL cost: ~14 points
+#
+# Example variables:
+# {
+#   "id": "gid://shopify/StoreCreditAccount/9876543210",
+#   "debitInput": {
+#     "debitAmount": {
+#       "amount": "2.50",
+#       "currencyCode": "USD"
+#     }
+#   }
+# }
+#
+# Common userErrors.code values to handle explicitly:
+#   - ACCOUNT_NOT_FOUND
+#   - INSUFFICIENT_FUNDS (customer already spent the credit; clamp or reconcile cleanly)
+#   - MISMATCHING_CURRENCY (store credit accounts are strictly per-currency)
+#   - NEGATIVE_OR_ZERO_AMOUNT
+
+mutation StoreCreditAccountDebit($id: ID!, $debitInput: StoreCreditAccountDebitInput!) {
+  storeCreditAccountDebit(id: $id, debitInput: $debitInput) {
+    storeCreditAccountTransaction {
+      id
+      amount {
+        amount
+        currencyCode
+      }
+      balanceAfterTransaction {
+        amount
+        currencyCode
+      }
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}

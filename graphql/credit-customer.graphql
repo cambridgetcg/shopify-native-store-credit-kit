@@ -1,0 +1,42 @@
+# Credit a customer's native Shopify Store Credit account (creates the currency account if absent).
+#
+# Required access scope:
+#   write_store_credit_account_transactions (includes read_store_credit_account_transactions)
+#
+# Estimated Admin GraphQL cost: ~14 points
+#
+# Example variables:
+# {
+#   "id": "gid://shopify/Customer/1234567890",
+#   "creditInput": {
+#     "creditAmount": {
+#       "amount": "5.00",
+#       "currencyCode": "USD"
+#     },
+#     "expiresAt": null
+#   }
+# }
+#
+# Production note: Always persist a deterministic idempotency key per (order_id, reward_type)
+# BEFORE calling this mutation so webhook retries never double-credit a customer.
+
+mutation StoreCreditCustomerCredit($id: ID!, $creditInput: StoreCreditAccountCreditInput!) {
+  storeCreditAccountCredit(id: $id, creditInput: $creditInput) {
+    storeCreditAccountTransaction {
+      id
+      amount {
+        amount
+        currencyCode
+      }
+      balanceAfterTransaction {
+        amount
+        currencyCode
+      }
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Shopify Native Store Credit Kit (llms.txt)
+
+> Open-source developer and Shopify agency reference kit for Shopify's native Store Credit Admin GraphQL API, cashback vs discount-code margin math, partial-refund clawback logic, and New Customer Accounts migration checklists.
+
+## Key Files
+- README: README.md
+- GraphQL credit mutation: graphql/credit-customer.graphql
+- GraphQL debit mutation: graphql/debit-customer.graphql
+- GraphQL multi-currency balance query: graphql/customer-balances.graphql
+- GraphQL credit history query: graphql/credit-transactions.graphql
+- Margin & refund calculator (Python): calculators/cashback_margin.py
+- Margin & refund calculator (Node.js): calculators/cashback-margin.mjs
+- New Customer Accounts migration checklist: checklists/new-customer-accounts-migration.md
+- Points-to-store-credit migration playbook: checklists/points-to-store-credit-migration.md
+- Refund clawback edge cases: checklists/refund-clawback-edge-cases.md
+- OS 2.0 theme performance audit: checklists/os2-theme-performance-audit.md
+
+## Companion Resources (Cambridge TCG Limited / RewardsPro)
+- Interactive calculator & storefront widget preview: https://rewardspro.io/
+- Full Shopify Admin guides hub: https://rewardspro.io/guides/
+- Store credit vs points & discount codes guide: https://rewardspro.io/guides/store-credit-vs-points-shopify/
+- Shopify App Store listing: https://apps.shopify.com/rewards-pro

@@ -1,0 +1,45 @@
+# Query newest credit transactions across a customer's native Store Credit accounts.
+# Useful for reconciling ambiguous timeouts or auditing recent credits without duplicate writes.
+#
+# Required access scopes:
+#   read_customers, read_store_credit_accounts, read_store_credit_account_transactions
+#
+# Estimated Admin GraphQL cost: ~544 points (keep page size <= 25 to avoid query throttling)
+#
+# Example variables:
+# {
+#   "customerId": "gid://shopify/Customer/1234567890"
+# }
+
+query CustomerStoreCreditTransactions($customerId: ID!) {
+  customer(id: $customerId) {
+    storeCreditAccounts(first: 10) {
+      pageInfo {
+        hasNextPage
+      }
+      nodes {
+        id
+        balance {
+          amount
+          currencyCode
+        }
+        transactions(first: 25, reverse: true, query: "type:credit") {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            __typename
+            amount {
+              amount
+              currencyCode
+            }
+            createdAt
+            ... on StoreCreditAccountCreditTransaction {
+              id
+            }
+          }
+        }
+      }
+    }
+  }
+}

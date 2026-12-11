@@ -33,7 +33,7 @@ Ready-to-use `.graphql` documents with required access scopes, estimated GraphQL
 Tested Python 3 and Node.js (ESM) libraries + CLIs for modeling real merchant economics before launching a program:
 - **Cashback vs. Upfront Discount Code:** Computes true blended effective discount rate accounting for repeat purchase rate, credit redemption rate, and repeat-order AOV.
 - **Partial Refund Clawback Math:** Calculates exact proportional cashback reversal on partial item returns (excluding tax, shipping, and already-returned line items, floored cleanly at available balance).
-- **Paid VIP Pass Break-Even:** Shows how many orders per period make a paid cashback membership self-funding for both shopper and store.
+- **Paid VIP Pass Break-Even:** Shows how many orders per period make a sellable Paid VIP Pass self-funding for both shopper and store.
 
 #### Quick CLI Examples
 
@@ -73,8 +73,10 @@ Maintained by **Cambridge TCG Limited** (London), the team behind **[RewardsPro]
 
 - **Interactive Storefront Widget Preview & Cashback Margin Calculator:** https://rewardspro.io/
 - **Shopify Admin Store Credit & Retention Guides:** https://rewardspro.io/guides/
-- **Shopify App Store Listing:** https://apps.shopify.com/rewards-pro
-- **Pricing Transparency:** Core cashback, unlimited orders, and spend-based VIP tiers start on the Free plan ($0/mo; stores fund the cashback they give), alongside Growth ($29/mo) and Pro ($79/mo) plans for scaling brands adding Paid VIP Passes.
+- **Shopify App Store Listing (36 languages + password-free Live Demo Store via "View demo store"):** https://apps.shopify.com/rewards-pro
+- **60s Overview Video (YouTube):** https://youtu.be/1d9BK8TOvoU
+- **90s Setup, Paid Orders & Refund Clawback Tutorial (YouTube):** https://youtu.be/MocDDi7RYE8
+- **Pricing Transparency:** Core cashback, no order caps, and spend-based VIP tiers start on the Free plan ($0/mo; stores fund the cashback they give), alongside Growth ($29/mo) and Pro ($79/mo) plans for scaling brands adding Paid VIP Passes. Full terms: https://rewardspro.io/help/#cost
 
 ---
 

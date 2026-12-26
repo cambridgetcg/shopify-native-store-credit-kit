@@ -1,0 +1,77 @@
+[
+  {
+    "name": "7.5% of 305.40 is 22.905 and rounds up to 22.91",
+    "calculate": "refund",
+    "input": { "eligible_subtotal": 305.4, "returned_subtotal": 157.41, "cashback_pct": 7.5, "current_balance": 12.77 },
+    "expect": { "original_cashback_issued": 22.91, "proportional_clawback": 11.81, "debit_to_apply": 11.81, "remaining_balance_after_debit": 0.96 }
+  },
+  {
+    "name": "a thirtieth of 0.15 is 0.005 and rounds up to 0.01",
+    "calculate": "refund",
+    "input": { "eligible_subtotal": 30, "returned_subtotal": 1, "cashback_pct": 0.5, "current_balance": 5 },
+    "expect": { "original_cashback_issued": 0.15, "proportional_clawback": 0.01, "remaining_balance_after_debit": 4.99 }
+  },
+  {
+    "name": "7.5% of 25.40 is 1.905 and rounds up to 1.91",
+    "calculate": "compare",
+    "input": { "aov": 25.4, "cashback_pct": 7.5 },
+    "expect": { "upfront_discount_cost_per_order": 1.91, "cashback_issued_per_order": 1.91 }
+  },
+  {
+    "name": "amounts may be given as strings",
+    "calculate": "compare",
+    "input": { "aov": "298.78", "cashback_pct": "20", "repeat_rate": "0.25", "redemption_rate": "0.88" },
+    "expect": { "aov": 298.78, "cashback_expected_total_revenue_per_order": 373.48, "upfront_expected_total_revenue_per_order": 373.48 }
+  },
+  {
+    "name": "equal rates state the assumption",
+    "calculate": "compare",
+    "input": { "aov": 100, "cashback_pct": 10 },
+    "expect": {
+      "cashback_orders_per_upfront_order": 1,
+      "profit_delta_favoring_cashback": 7.55,
+      "assumption": "Assumes the discount and the cashback win the same share of visitors and bring the same share back. Under that assumption cashback can never come out behind. Give each offer its own rates to test this."
+    }
+  },
+  {
+    "name": "cashback loses when it converts 3% of visitors and the discount 4%",
+    "calculate": "compare",
+    "input": { "aov": 100, "cashback_pct": 10, "upfront_conversion_rate": 0.04, "cashback_conversion_rate": 0.03 },
+    "expect": {
+      "cashback_orders_per_upfront_order": 0.75,
+      "upfront_net_gross_profit": 71,
+      "cashback_net_gross_profit": 58.91,
+      "profit_delta_favoring_cashback": -12.09,
+      "assumption": "Assumes the discount and the cashback bring the same share of buyers back. Give each offer its own rates to test this."
+    }
+  },
+  {
+    "name": "cashback loses when fewer of its buyers return",
+    "calculate": "compare",
+    "input": { "aov": 100, "cashback_pct": 10, "upfront_repeat_rate": 0.5, "cashback_repeat_rate": 0.3 },
+    "expect": {
+      "upfront_expected_total_revenue_per_order": 150,
+      "cashback_expected_total_revenue_per_order": 130,
+      "upfront_net_gross_profit": 80,
+      "cashback_net_gross_profit": 75.9,
+      "profit_delta_favoring_cashback": -4.1,
+      "assumption": "Assumes the discount and the cashback win the same share of visitors. Give each offer its own rates to test this."
+    }
+  },
+  {
+    "name": "nothing is assumed when every rate is given",
+    "calculate": "compare",
+    "input": {
+      "aov": 100, "cashback_pct": 10,
+      "upfront_repeat_rate": 0.3, "cashback_repeat_rate": 0.4,
+      "upfront_conversion_rate": 0.05, "cashback_conversion_rate": 0.04
+    },
+    "expect": { "upfront_net_gross_profit": 68, "cashback_net_gross_profit": 64.96, "profit_delta_favoring_cashback": -3.04, "assumption": "" }
+  },
+  {
+    "name": "10% of 265.65 is 26.565 and rounds up to 26.57",
+    "calculate": "vip-pass",
+    "input": { "pass_price": 44.11, "aov": 265.65, "base_cashback_pct": 2.5, "vip_cashback_pct": 12.5 },
+    "expect": { "extra_cashback_per_order": 26.57, "customer_breakeven_orders": 1.66 }
+  }
+]

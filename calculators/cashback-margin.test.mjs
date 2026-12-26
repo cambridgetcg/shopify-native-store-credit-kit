@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   compareCashbackVsDiscount,
@@ -56,4 +57,26 @@ test("computeVipPassBreakeven computes exact break-even orders", () => {
   });
   assert.equal(res.extra_cashback_per_order, 5);
   assert.equal(res.customer_breakeven_orders, 5);
+});
+
+// The same cases run against cashback_margin.py, so the two versions can't drift apart.
+const calculate = {
+  compare: compareCashbackVsDiscount,
+  refund: computeRefundClawback,
+  "vip-pass": computeVipPassBreakeven,
+};
+const camel = (name) => name.replace(/_(.)/g, (_, c) => c.toUpperCase());
+for (const { name, calculate: kind, input, expect } of JSON.parse(
+  readFileSync(new URL("./test-vectors.json", import.meta.url), "utf8"),
+)) {
+  test(`shared vector: ${name}`, () => {
+    const res = calculate[kind](Object.fromEntries(Object.entries(input).map(([k, v]) => [camel(k), v])));
+    for (const [field, value] of Object.entries(expect)) assert.equal(res[field], value, field);
+  });
+}
+
+test("rejects one conversion rate without the other, and input that isn't a number", () => {
+  assert.throws(() => compareCashbackVsDiscount({ aov: 100, cashbackPct: 10, upfrontConversionRate: 0.04 }), /or neither/);
+  assert.throws(() => compareCashbackVsDiscount({ aov: "ten", cashbackPct: 10 }), /aov must be a number/);
+  assert.throws(() => compareCashbackVsDiscount({ aov: NaN, cashbackPct: 10 }), /aov must be a number/);
 });

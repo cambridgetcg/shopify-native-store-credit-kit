@@ -7,6 +7,7 @@ Moving off a points-and-coupon loyalty app (Smile.io, Yotpo Loyalty, LoyaltyLion
 ## Phase 1 — Export & Liability Audit (Days 1–2)
 
 - [ ] **Export customer point balances** (CSV: `email`, `shopify_customer_id`, `points_balance`, `vip_tier`, `last_order_date`).
+- [ ] **Export recently redeemed legacy coupon codes** (CSV: `order_id`, `customer_email`, `discount_code`, `redeemed_value`, `order_date` covering at least one full return window, e.g. 30–60 days) so support can resolve pre-cutover returns after the legacy app is uninstalled.
 - [ ] **Calculate true cash liability:** Convert points to store-credit currency value using your existing redemption rate (e.g., `100 pts = $1.00`).
 - [ ] **Apply a clean activity cut-off (optional & legal-checked):** Decide whether dormant balances (e.g., `< $1.00` or inactive `> 24 months` where permitted by local consumer law) are rounded up to a courtesy threshold or expired cleanly with advance notice.
 - [ ] **Confirm currency alignment:** Shopify Store Credit accounts are strictly **per currency**. Group international customers by their primary shopping currency before batch-crediting.
@@ -30,6 +31,15 @@ Moving off a points-and-coupon loyalty app (Smile.io, Yotpo Loyalty, LoyaltyLion
 - [ ] **Batch-credit migrated balances** via `storeCreditAccountCredit` (always keyed by deterministic migration idempotency keys per customer!).
 - [ ] **Remove legacy app embed & leftover Liquid snippets** (`snippets/smile-*`, `snippets/yotpo-*`, etc.) and verify PageSpeed / Lighthouse improvement.
 - [ ] **Uninstall legacy app** after verifying migrated totals match Shopify Admin customer balances.
+
+---
+
+## Phase 4 — Post-Cutover Straddling Returns (First Return Window)
+
+- [ ] **Handle returns on pre-cutover coupon-redeemed orders without keeping the legacy app alive:** When a shopper returns an order placed just before cutover that redeemed a legacy points coupon code, refund the card tender normally in Shopify Admin, look up the redeemed coupon value in the exported CSV from Phase 1, and re-issue that value directly as native Shopify Store Credit via `storeCreditAccountCredit` (or in 1 click from the customer profile in Shopify Admin).
+- [ ] **Retire the legacy export cleanly:** Once one full return window (e.g., 30–60 days) has elapsed post-cutover, delete the temporary redeemed-coupon CSV so no unnecessary customer export lingers outside Shopify.
+
+*(Straddling-return edge case contributed by [Ivan Lapsa](https://www.linkedin.com/in/ivanlapsa/).)*
 
 ---
 

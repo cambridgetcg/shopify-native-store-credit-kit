@@ -31,9 +31,13 @@ Ready-to-use `.graphql` documents with required access scopes, estimated GraphQL
 
 ### 2. Zero-Dependency Margin & Refund Calculators (`calculators/`)
 Tested Python 3 and Node.js (ESM) libraries + CLIs for modeling real merchant economics before launching a program:
-- **Cashback vs. Upfront Discount Code:** Computes true blended effective discount rate accounting for repeat purchase rate, credit redemption rate, and repeat-order AOV.
+- **Cashback vs. Upfront Discount Code:** Computes the blended effective discount rate and expected gross profit from repeat purchase rate, credit redemption rate, and repeat-order AOV.
 - **Partial Refund Clawback Math:** Calculates exact proportional cashback reversal on partial item returns (excluding tax, shipping, and already-returned line items, floored cleanly at available balance).
 - **Paid VIP Pass Break-Even:** Shows how many orders per period make a sellable Paid VIP Pass self-funding for both shopper and store.
+
+Both versions work from exact decimal amounts and round half up, and run the same cases in `calculators/test-vectors.json`.
+
+**What the comparison assumes.** Unless you say otherwise, `compare` takes the discount and the cashback to win the same share of visitors and to bring the same share back. Under that assumption cashback can never come out behind: the same shoppers buy, and in this model credit nobody redeems costs nothing. A code at checkout may well win more first orders than credit for later, so test the two offers and pass each one's own rates. The result carries the same note in `assumption`.
 
 #### Quick CLI Examples
 
@@ -43,6 +47,12 @@ python3 calculators/cashback_margin.py compare --aov 85 --cashback-pct 10 --repe
 
 # Node.js 20+ (stdlib only)
 node calculators/cashback-margin.mjs compare --aov 85 --cashback-pct 10 --repeat-rate 0.35 --redemption-rate 0.70 --gross-margin-pct 60
+```
+
+```bash
+# Each offer's own rates: the code converts 4% of visitors and cashback 3%, but cashback brings more buyers back.
+# profit_delta_favoring_cashback is -6.04: cashback earns less here.
+python3 calculators/cashback_margin.py compare --aov 85 --cashback-pct 10 --upfront-conversion-rate 0.04 --cashback-conversion-rate 0.03 --upfront-repeat-rate 0.30 --cashback-repeat-rate 0.40
 ```
 
 ```bash

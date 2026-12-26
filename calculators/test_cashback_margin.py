@@ -1,4 +1,7 @@
+import json
 import unittest
+from pathlib import Path
+
 from cashback_margin import (
     compare_cashback_vs_discount,
     compute_refund_clawback,
@@ -59,6 +62,19 @@ class TestCashbackMargin(unittest.TestCase):
         self.assertEqual(res.extra_cashback_per_order, 5.0)
         self.assertEqual(res.customer_breakeven_orders, 5.0)
 
+    def test_shared_vectors(self) -> None:
+        # The same cases run against cashback-margin.mjs, so the two versions can't drift apart.
+        calculate = {
+            "compare": compare_cashback_vs_discount,
+            "refund": compute_refund_clawback,
+            "vip-pass": compute_vip_pass_breakeven,
+        }
+        for case in json.loads(Path(__file__).with_name("test-vectors.json").read_text()):
+            with self.subTest(case["name"]):
+                res = calculate[case["calculate"]](**case["input"])
+                for field, value in case["expect"].items():
+                    self.assertEqual(getattr(res, field), value, field)
+
     def test_validation_errors(self) -> None:
         with self.assertRaises(ValueError):
             compare_cashback_vs_discount(aov=0, cashback_pct=10)
@@ -66,6 +82,12 @@ class TestCashbackMargin(unittest.TestCase):
             compute_refund_clawback(100, 150, 5, 5)
         with self.assertRaises(ValueError):
             compute_vip_pass_breakeven(20, 100, 10, 5)
+        with self.assertRaises(ValueError):
+            compare_cashback_vs_discount(aov=100, cashback_pct=10, upfront_conversion_rate=0.04)
+        with self.assertRaises(ValueError):
+            compare_cashback_vs_discount(aov="ten", cashback_pct=10)
+        with self.assertRaises(ValueError):
+            compare_cashback_vs_discount(aov=float("nan"), cashback_pct=10)
 
 
 if __name__ == "__main__":

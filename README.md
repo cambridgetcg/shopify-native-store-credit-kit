@@ -93,3 +93,7 @@ Maintained by **Cambridge TCG Limited** (London), the team behind **[RewardsPro]
 ## License
 
 [MIT](LICENSE) © 2026 Cambridge TCG Limited. Contributions and agency field notes are welcome via pull requests and issues.
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
